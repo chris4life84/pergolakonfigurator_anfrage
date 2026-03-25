@@ -1,0 +1,471 @@
+/* ===================================================================
+   ZUSAMMENFASSUNG / SUMMARY PAGE – Modul-Garten Theme
+   =================================================================== */
+
+/* --- Design Tokens (matching modul-garten-theme.css) --- */
+:root {
+    --mg-wood-50: #fdf8f0;
+    --mg-wood-100: #f5e6c8;
+    --mg-wood-200: #e8cfa0;
+    --mg-wood-300: #d4ad6a;
+    --mg-wood-400: #c4944a;
+    --mg-wood-500: #a87632;
+    --mg-wood-600: #8b5e28;
+    --mg-wood-700: #6e4720;
+    --mg-wood-800: #513418;
+    --mg-wood-900: #3a2510;
+
+    --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 10px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --max-width: 960px;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--mg-wood-50);
+    color: var(--mg-wood-900);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: var(--mg-wood-600);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--mg-wood-700);
+    text-decoration: underline;
+}
+
+/* --- Header --- */
+.header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--mg-wood-200);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0.875rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+.brand-name {
+    font-weight: 700;
+    color: var(--mg-wood-800);
+}
+
+.brand-separator {
+    color: var(--mg-wood-300);
+}
+
+.brand-sub {
+    color: var(--mg-wood-500);
+    font-weight: 500;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--mg-wood-600);
+    padding: 0.4rem 0.85rem;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+}
+
+.back-link:hover {
+    background: var(--mg-wood-100);
+    color: var(--mg-wood-800);
+    text-decoration: none;
+}
+
+/* --- Main Content --- */
+.main-content {
+    flex: 1;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 3rem;
+    width: 100%;
+}
+
+/* --- No data message --- */
+.no-data-message {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--mg-wood-600);
+    font-size: 1.1rem;
+}
+
+/* --- Sections --- */
+.section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--mg-wood-800);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--mg-wood-200);
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--mg-wood-700);
+    margin: 1.25rem 0 0.75rem;
+}
+
+/* --- Screenshot --- */
+.screenshot-wrapper {
+    background: #ffffff;
+    border: 1px solid var(--mg-wood-200);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.screenshot-wrapper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: contain;
+    background: #f0f0f0;
+}
+
+/* --- Card Grid --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid var(--mg-wood-200);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--mg-wood-700);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--mg-wood-100);
+}
+
+/* --- Detail Table --- */
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detail-table tr + tr td {
+    padding-top: 0.45rem;
+}
+
+.detail-table td {
+    vertical-align: top;
+    font-size: 0.9rem;
+}
+
+.detail-table td.label {
+    color: var(--mg-wood-500);
+    font-weight: 500;
+    width: 45%;
+    padding-right: 0.75rem;
+}
+
+/* --- Price Card --- */
+.preis-card {
+    background: #ffffff;
+    border: 1px solid var(--mg-wood-200);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.preis-gruppe {
+    margin-bottom: 1.25rem;
+}
+
+.preis-gruppe-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--mg-wood-600);
+    margin-bottom: 0.5rem;
+}
+
+.preis-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.3rem 0;
+    font-size: 0.9rem;
+    color: var(--mg-wood-800);
+}
+
+.preis-row.subtotal {
+    font-weight: 600;
+    border-top: 1px dashed var(--mg-wood-200);
+    margin-top: 0.35rem;
+    padding-top: 0.45rem;
+}
+
+.preis-total {
+    border-top: 2px solid var(--mg-wood-300);
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+}
+
+.preis-total .preis-row {
+    font-size: 0.95rem;
+}
+
+.preis-total .preis-row.netto {
+    font-weight: 600;
+}
+
+.preis-total .preis-row.mwst {
+    color: var(--mg-wood-500);
+    font-size: 0.85rem;
+}
+
+.preis-total .preis-row.brutto {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--mg-wood-800);
+    margin-top: 0.25rem;
+    padding-top: 0.5rem;
+    border-top: 2px solid var(--mg-wood-400);
+}
+
+/* --- PDF Section --- */
+.pdf-section {
+    text-align: center;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-family);
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    padding: 0.75rem 1.75rem;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-pdf {
+    background: var(--mg-wood-600);
+    color: #ffffff;
+}
+
+.btn-pdf:hover {
+    background: var(--mg-wood-700);
+    box-shadow: 0 2px 8px rgba(139, 94, 40, 0.3);
+}
+
+.btn-pdf svg {
+    flex-shrink: 0;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, var(--mg-wood-500), var(--mg-wood-600));
+    color: #ffffff;
+    width: 100%;
+    padding: 0.9rem;
+    font-size: 1.05rem;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, var(--mg-wood-600), var(--mg-wood-700));
+    box-shadow: 0 3px 12px rgba(139, 94, 40, 0.35);
+}
+
+/* --- Info Box --- */
+.info-box {
+    background: #fef9e7;
+    border: 1px solid #f0d87a;
+    border-left: 4px solid #d4a630;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.92rem;
+    color: var(--mg-wood-800);
+}
+
+.info-box strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--mg-wood-700);
+}
+
+/* --- Form --- */
+.anfrage-form {
+    background: #ffffff;
+    border: 1px solid var(--mg-wood-200);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--mg-wood-700);
+    margin-bottom: 0.35rem;
+}
+
+.form-group label small {
+    font-weight: 400;
+    color: var(--mg-wood-400);
+}
+
+.required {
+    color: #c0392b;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group textarea {
+    width: 100%;
+    font-family: var(--font-family);
+    font-size: 0.95rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--mg-wood-200);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--mg-wood-900);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--mg-wood-400);
+    box-shadow: 0 0 0 3px rgba(196, 148, 74, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Checkbox */
+.checkbox-group {
+    margin-top: 0.5rem;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.checkbox-label input[type="checkbox"] {
+    margin-top: 0.2rem;
+    accent-color: var(--mg-wood-600);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* --- Footer --- */
+.footer {
+    background: #ffffff;
+    border-top: 1px solid var(--mg-wood-200);
+    text-align: center;
+    padding: 1.25rem;
+    font-size: 0.85rem;
+    color: var(--mg-wood-500);
+}
+
+.footer a {
+    font-weight: 600;
+}
+
+/* --- Responsive --- */
+@media (max-width: 640px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 1.15rem;
+    }
+
+    .preis-total .preis-row.brutto {
+        font-size: 1.05rem;
+    }
+}

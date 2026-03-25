@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pergola-Konfigurator — Zusammenfassung</title>
+    <link rel="stylesheet" href="css/zusammenfassung.css">
+    <script src="js/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="branding">
+                <span class="brand-name">modul-garten.de</span>
+                <span class="brand-separator">|</span>
+                <span class="brand-sub">Pergola-Konfigurator</span>
+            </div>
+            <a href="index.html" class="back-link">&larr; Zur&uuml;ck zur Konfiguration</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- No-data message (hidden by default) -->
+        <div id="no-data-message" class="no-data-message" style="display:none;">
+            <p>Keine Konfigurationsdaten gefunden. Sie werden zur&uuml;ck zum Konfigurator weitergeleitet&hellip;</p>
+        </div>
+
+        <!-- Content wrapper (hidden until data loaded) -->
+        <div id="content-wrapper" style="display:none;">
+
+            <!-- Screenshot Section -->
+            <section class="section screenshot-section">
+                <h2 class="section-title">Ihre Pergola-Konfiguration</h2>
+                <div class="screenshot-wrapper">
+                    <img id="screenshot-img" src="" alt="3D-Vorschau Ihrer Pergola" />
+                </div>
+            </section>
+
+            <!-- Configuration Overview -->
+            <section class="section config-section">
+                <h2 class="section-title">Konfigurationsdaten</h2>
+                <div class="card-grid">
+
+                    <!-- Grunddaten -->
+                    <div class="card">
+                        <h3 class="card-title">Grunddaten</h3>
+                        <table class="detail-table">
+                            <tr><td class="label">Abmessungen</td><td id="cfg-abmessungen">—</td></tr>
+                            <tr><td class="label">Typ</td><td id="cfg-typ">—</td></tr>
+                            <tr><td class="label">Dachform</td><td id="cfg-dachform">—</td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Dach -->
+                    <div class="card">
+                        <h3 class="card-title">Dach</h3>
+                        <table class="detail-table">
+                            <tr><td class="label">Dachtyp</td><td id="cfg-dachtyp">—</td></tr>
+                            <tr><td class="label">Glasfarbe / EPDM</td><td id="cfg-glasfarbe">—</td></tr>
+                            <tr><td class="label">Neigung / Gef&auml;lle</td><td id="cfg-neigung">—</td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Konstruktion -->
+                    <div class="card">
+                        <h3 class="card-title">Konstruktion</h3>
+                        <table class="detail-table">
+                            <tr><td class="label">Material</td><td id="cfg-material">—</td></tr>
+                            <tr><td class="label">RAL-Farbe</td><td id="cfg-farbe">—</td></tr>
+                            <tr><td class="label">Pfostenprofil</td><td id="cfg-pfosten">—</td></tr>
+                            <tr><td class="label">L&auml;ngstr&auml;ger</td><td id="cfg-laengstraeger">—</td></tr>
+                            <tr><td class="label">Quertr&auml;ger</td><td id="cfg-quertraeger">—</td></tr>
+                        </table>
+                    </div>
+
+                    <!-- Befestigung & Entwaesserung -->
+                    <div class="card">
+                        <h3 class="card-title">Befestigung &amp; Entw&auml;sserung</h3>
+                        <table class="detail-table">
+                            <tr><td class="label">Befestigungsart</td><td id="cfg-befestigung">—</td></tr>
+                            <tr><td class="label">Regenwasserabfluss</td><td id="cfg-regenwasser">—</td></tr>
+                        </table>
+                    </div>
+
+                </div>
+
+                <!-- Carport segments (shown only in carport mode) -->
+                <div id="carport-segmente" class="carport-segmente" style="display:none;">
+                    <h3 class="section-subtitle">Carport-Segmente</h3>
+                    <div id="carport-segmente-list" class="card-grid"></div>
+                </div>
+            </section>
+
+            <!-- Price Overview -->
+            <section class="section preis-section">
+                <h2 class="section-title">Preis&uuml;bersicht</h2>
+                <div class="card preis-card">
+                    <div id="preis-gruppen"></div>
+                    <div class="preis-total">
+                        <div class="preis-row netto">
+                            <span>Netto</span>
+                            <span id="preis-netto">—</span>
+                        </div>
+                        <div class="preis-row mwst">
+                            <span id="mwst-label">zzgl. 19% MwSt.</span>
+                            <span id="preis-mwst">—</span>
+                        </div>
+                        <div class="preis-row brutto">
+                            <span>Brutto (inkl. MwSt.)</span>
+                            <span id="preis-brutto">—</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PDF Download -->
+            <section class="section pdf-section">
+                <button id="btn-pdf" class="btn btn-pdf" type="button">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    PDF herunterladen
+                </button>
+            </section>
+
+            <!-- Contact & Inquiry Form -->
+            <section class="section kontakt-section">
+                <h2 class="section-title">Kontakt &amp; Anfrage</h2>
+
+                <div class="info-box">
+                    <strong>Individuelle W&uuml;nsche?</strong>
+                    <p>Sie haben besondere Vorstellungen oder ben&ouml;tigen eine individuelle Anpassung? Beschreiben Sie Ihre W&uuml;nsche im Nachrichtenfeld &ndash; wir beraten Sie gerne pers&ouml;nlich und erstellen Ihnen ein ma&szlig;geschneidertes Angebot.</p>
+                </div>
+
+                <form id="anfrage-form" class="anfrage-form" novalidate>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="field-name">Name <span class="required">*</span></label>
+                            <input type="text" id="field-name" name="name" required placeholder="Ihr vollst&auml;ndiger Name" />
+                        </div>
+                        <div class="form-group">
+                            <label for="field-email">E-Mail <span class="required">*</span></label>
+                            <input type="email" id="field-email" name="email" required placeholder="ihre@email.de" />
+                        </div>
+                        <div class="form-group">
+                            <label for="field-telefon">Telefon</label>
+                            <input type="tel" id="field-telefon" name="telefon" placeholder="Ihre Telefonnummer" />
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="field-nachricht">Nachricht <span class="required">*</span></label>
+                        <textarea id="field-nachricht" name="nachricht" rows="5" required placeholder="Ihre Nachricht an uns&hellip;"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="field-extras">Sonderw&uuml;nsche &amp; Extras <small>(optional)</small></label>
+                        <textarea id="field-extras" name="extras" rows="3" placeholder="z.&thinsp;B. besondere Farbe, Seitenverkleidung, LED-Beleuchtung&hellip;"></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="field-datenschutz" name="datenschutz" required />
+                            <span>Ich stimme der Verarbeitung meiner Daten gem&auml;&szlig; <a href="https://modul-garten.de/datenschutz" target="_blank" rel="noopener">Datenschutzerkl&auml;rung</a> zu. <span class="required">*</span></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Anfrage senden</button>
+                </form>
+            </section>
+
+        </div><!-- /content-wrapper -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Erstellt mit dem Pergola-Konfigurator von <a href="https://modul-garten.de" target="_blank" rel="noopener">Modul-Garten.de</a></p>
+    </footer>
+
+    <!-- ZusammenfassungPDF module (loaded separately) -->
+    <script src="js/ZusammenfassungPDF.js"></script>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* ── Mapping helpers ── */
+
+        var RAL_NAMEN = {
+            'ral1000': 'RAL 1000 Gr\u00fcnbeige',
+            'ral1001': 'RAL 1001 Beige',
+            'ral1002': 'RAL 1002 Sandgelb',
+            'ral1003': 'RAL 1003 Signalgelb',
+            'ral1004': 'RAL 1004 Goldgelb',
+            'ral1005': 'RAL 1005 Honiggelb',
+            'ral1006': 'RAL 1006 Maisgelb',
+            'ral1007': 'RAL 1007 Narzissengelb',
+            'ral1011': 'RAL 1011 Braunbeige',
+            'ral1012': 'RAL 1012 Zitronengelb',
+            'ral1013': 'RAL 1013 Perlwei\u00df',
+            'ral1014': 'RAL 1014 Elfenbein',
+            'ral1015': 'RAL 1015 Hellelfenbein',
+            'ral1016': 'RAL 1016 Schwefelgelb',
+            'ral1017': 'RAL 1017 Safrangelb',
+            'ral1018': 'RAL 1018 Zinkgelb',
+            'ral1019': 'RAL 1019 Graubeige',
+            'ral1020': 'RAL 1020 Olivgelb',
+            'ral1021': 'RAL 1021 Rapsgelb',
+            'ral1023': 'RAL 1023 Verkehrsgelb',
+            'ral1024': 'RAL 1024 Ockergelb',
+            'ral1027': 'RAL 1027 Currygelb',
+            'ral1028': 'RAL 1028 Melonengelb',
+            'ral1032': 'RAL 1032 Ginstergelb',
+            'ral1033': 'RAL 1033 Dahliengelb',
+            'ral1034': 'RAL 1034 Pastellgelb',
+            'ral1035': 'RAL 1035 Perlbeige',
+            'ral1036': 'RAL 1036 Perlgold',
+            'ral1037': 'RAL 1037 Sonnengelb',
+            'ral3000': 'RAL 3000 Feuerrot',
+            'ral3003': 'RAL 3003 Rubinrot',
+            'ral5002': 'RAL 5002 Ultramarinblau',
+            'ral5003': 'RAL 5003 Saphirblau',
+            'ral5010': 'RAL 5010 Enzianblau',
+            'ral5014': 'RAL 5014 Taubenblau',
+            'ral5015': 'RAL 5015 Himmelblau',
+            'ral6005': 'RAL 6005 Moosgr\u00fcn',
+            'ral6009': 'RAL 6009 Tannengr\u00fcn',
+            'ral7001': 'RAL 7001 Silbergrau',
+            'ral7012': 'RAL 7012 Basaltgrau',
+            'ral7016': 'RAL 7016 Anthrazitgrau',
+            'ral7035': 'RAL 7035 Lichtgrau',
+            'ral7036': 'RAL 7036 Platingrau',
+            'ral7037': 'RAL 7037 Staubgrau',
+            'ral7038': 'RAL 7038 Achatgrau',
+            'ral7039': 'RAL 7039 Quarzgrau',
+            'ral7040': 'RAL 7040 Fenstergrau',
+            'ral7042': 'RAL 7042 Verkehrsgrau A',
+            'ral7043': 'RAL 7043 Verkehrsgrau B',
+            'ral7044': 'RAL 7044 Seidengrau',
+            'ral7045': 'RAL 7045 Telegrau 1',
+            'ral7046': 'RAL 7046 Telegrau 2',
+            'ral7047': 'RAL 7047 Telegrau 4',
+            'ral8001': 'RAL 8001 Ockerbraun',
+            'ral8003': 'RAL 8003 Lehmbraun',
+            'ral8007': 'RAL 8007 Rehbraun',
+            'ral8011': 'RAL 8011 Nussbraun',
+            'ral8014': 'RAL 8014 Sepiabraun',
+            'ral8017': 'RAL 8017 Schokoladenbraun',
+            'ral8019': 'RAL 8019 Graubraun',
+            'ral8022': 'RAL 8022 Schwarzbraun',
+            'ral8028': 'RAL 8028 Terrabraun',
+            'ral9001': 'RAL 9001 Cremeweiß',
+            'ral9002': 'RAL 9002 Grauwei\u00df',
+            'ral9003': 'RAL 9003 Signalwei\u00df',
+            'ral9005': 'RAL 9005 Tiefschwarz',
+            'ral9006': 'RAL 9006 Wei\u00dfaluminium',
+            'ral9007': 'RAL 9007 Graualuminium',
+            'ral9010': 'RAL 9010 Reinwei\u00df',
+            'ral9016': 'RAL 9016 Verkehrswei\u00df',
+            'ncs': 'NCS-Sonderfarbe'
+        };
+
+        var TYP_MAP = {
+            'freistehend': 'Freistehend',
+            'wandmontiert': 'Wandmontiert'
+        };
+
+        var DACHTYP_MAP = {
+            'glas': 'Glas',
+            'epdm': 'EPDM-Dachfolie'
+        };
+
+        var DACHFORM_MAP = {
+            'pultdach': 'Pultdach',
+            'flachdach': 'Flachdach'
+        };
+
+        var GLASFARBE_MAP = {
+            'klar': 'Klar',
+            'matt': 'Matt/Satiniert'
+        };
+
+        var BEFESTIGUNG_MAP = {
+            'ankerplatte': 'Ankerplatte',
+            'einbetonieren': 'Einbetonieren'
+        };
+
+        var REGENWASSER_MAP = {
+            'rinne': 'Mit Rinne',
+            'vollprofil': 'Vollprofil'
+        };
+
+        var MATERIAL_MAP = {
+            'aluminium': 'Aluminium',
+            'stahl': 'Stahl'
+        };
+
+        var GRUPPEN_NAMEN = {
+            'konstruktion': 'Konstruktion',
+            'dach': 'Dach',
+            'montage': 'Montage & Transport'
+        };
+
+        /* ── Formatting helpers ── */
+
+        function formatPreis(betrag) {
+            return betrag.toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+        }
+
+        function formatMass(val) {
+            return Number(val).toFixed(2).replace('.', ',');
+        }
+
+        function mapValue(map, key, fallback) {
+            if (!key) return fallback || '—';
+            return map[key] || key;
+        }
+
+        function setText(id, text) {
+            var el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        /* ── Main logic ── */
+
+        document.addEventListener('DOMContentLoaded', function () {
+            var raw = localStorage.getItem('pergola_anfrage_daten');
+            if (!raw) {
+                document.getElementById('no-data-message').style.display = 'block';
+                setTimeout(function () {
+                    window.location.href = 'index.html';
+                }, 3000);
+                return;
+            }
+
+            var data;
+            try {
+                data = JSON.parse(raw);
+            } catch (e) {
+                document.getElementById('no-data-message').style.display = 'block';
+                setTimeout(function () {
+                    window.location.href = 'index.html';
+                }, 3000);
+                return;
+            }
+
+            document.getElementById('content-wrapper').style.display = 'block';
+
+            var k = data.konfiguration || data.details || {};
+            // Preise: PriceTag.js speichert unter "price" (englisch), Zusammenfassung erwartet "preis"
+            var rawPrice = data.preis || data.price || {};
+            var p = {
+                netto: rawPrice.netto || rawPrice.net || 0,
+                brutto: rawPrice.brutto || rawPrice.gross || 0,
+                mwstSatz: rawPrice.mwstSatz || rawPrice.vatRate || 0.19,
+                positionen: rawPrice.positionen || []
+            };
+
+            /* Screenshot */
+            if (data.screenshot) {
+                var img = document.getElementById('screenshot-img');
+                img.src = data.screenshot;
+                img.alt = '3D-Vorschau Ihrer ' + (data.type === 'carport' ? 'Carport' : 'Pergola');
+            }
+
+            /* Grunddaten */
+            setText('cfg-abmessungen',
+                formatMass(k.breite) + ' m \u00d7 ' + formatMass(k.tiefe) + ' m \u00d7 ' + formatMass(k.hoehe) + ' m (B\u00d7T\u00d7H)');
+            setText('cfg-typ', mapValue(TYP_MAP, k.typ));
+            setText('cfg-dachform', mapValue(DACHFORM_MAP, k.dachForm));
+
+            /* Dach */
+            setText('cfg-dachtyp', mapValue(DACHTYP_MAP, k.dachTyp));
+
+            if (k.dachTyp === 'glas') {
+                setText('cfg-glasfarbe', mapValue(GLASFARBE_MAP, k.glasFarbe || k.glasTyp));
+            } else if (k.dachTyp === 'epdm') {
+                setText('cfg-glasfarbe', k.epdmFarbe || '—');
+            } else {
+                setText('cfg-glasfarbe', '—');
+            }
+
+            setText('cfg-neigung', k.neigung != null ? formatMass(k.neigung) + '\u00b0' : '—');
+
+            /* Konstruktion */
+            setText('cfg-material', mapValue(MATERIAL_MAP, k.material));
+
+            var farbeKey = k.farbe ? k.farbe.toLowerCase().replace(/\s+/g, '') : '';
+            var farbeText = mapValue(RAL_NAMEN, farbeKey, k.farbe || '—');
+            if (farbeKey === 'ncs' && k.ncsFarbe) {
+                farbeText += ' (' + k.ncsFarbe + ')';
+            }
+            setText('cfg-farbe', farbeText);
+
+            setText('cfg-pfosten', k.pfostenProfil || '—');
+            setText('cfg-laengstraeger', k.laengstraegerProfil || '—');
+            setText('cfg-quertraeger', k.quertraegerProfil || '—');
+
+            /* Befestigung & Entwaesserung */
+            setText('cfg-befestigung', mapValue(BEFESTIGUNG_MAP, k.befestigung));
+            setText('cfg-regenwasser', mapValue(REGENWASSER_MAP, k.regenwasserAbfluss));
+
+            /* Carport segments */
+            if (k.carportModus && Array.isArray(k.carportSegmente) && k.carportSegmente.length > 0) {
+                document.getElementById('carport-segmente').style.display = 'block';
+                var list = document.getElementById('carport-segmente-list');
+                k.carportSegmente.forEach(function (seg, idx) {
+                    var card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML =
+                        '<h3 class="card-title">Segment ' + (idx + 1) + '</h3>' +
+                        '<table class="detail-table">' +
+                        '<tr><td class="label">Breite</td><td>' + formatMass(seg.breite || 0) + ' m</td></tr>' +
+                        '<tr><td class="label">Tiefe</td><td>' + formatMass(seg.tiefe || 0) + ' m</td></tr>' +
+                        '<tr><td class="label">Dachtyp</td><td>' + mapValue(DACHTYP_MAP, seg.dachTyp) + '</td></tr>' +
+                        '</table>';
+                    list.appendChild(card);
+                });
+            }
+
+            /* Preise */
+            if (p.positionen && p.positionen.length > 0) {
+                var gruppen = {};
+                p.positionen.forEach(function (pos) {
+                    var g = pos.gruppe || 'sonstiges';
+                    if (!gruppen[g]) gruppen[g] = [];
+                    gruppen[g].push(pos);
+                });
+
+                var container = document.getElementById('preis-gruppen');
+                var reihenfolge = ['konstruktion', 'dach', 'montage'];
+
+                /* Add any other groups not in the standard order */
+                Object.keys(gruppen).forEach(function (g) {
+                    if (reihenfolge.indexOf(g) === -1) reihenfolge.push(g);
+                });
+
+                reihenfolge.forEach(function (g) {
+                    if (!gruppen[g]) return;
+                    var subtotal = 0;
+                    var gruppeDiv = document.createElement('div');
+                    gruppeDiv.className = 'preis-gruppe';
+
+                    var title = document.createElement('h4');
+                    title.className = 'preis-gruppe-title';
+                    title.textContent = GRUPPEN_NAMEN[g] || g;
+                    gruppeDiv.appendChild(title);
+
+                    gruppen[g].forEach(function (pos) {
+                        subtotal += pos.betrag;
+                        var row = document.createElement('div');
+                        row.className = 'preis-row';
+                        row.innerHTML = '<span>' + pos.name + '</span><span>' + formatPreis(pos.betrag) + '</span>';
+                        gruppeDiv.appendChild(row);
+                    });
+
+                    var subRow = document.createElement('div');
+                    subRow.className = 'preis-row subtotal';
+                    subRow.innerHTML = '<span>Zwischensumme ' + (GRUPPEN_NAMEN[g] || g) + '</span><span>' + formatPreis(subtotal) + '</span>';
+                    gruppeDiv.appendChild(subRow);
+
+                    container.appendChild(gruppeDiv);
+                });
+            }
+
+            /* Totals */
+            var mwstSatzRaw = p.mwstSatz || 19;
+            var mwstSatz = mwstSatzRaw < 1 ? Math.round(mwstSatzRaw * 100) : mwstSatzRaw;
+            var mwstBetrag = (p.brutto || 0) - (p.netto || 0);
+            setText('preis-netto', formatPreis(p.netto || 0));
+            setText('preis-mwst', formatPreis(mwstBetrag));
+            setText('mwst-label', 'zzgl. ' + mwstSatz + '% MwSt.');
+            setText('preis-brutto', formatPreis(p.brutto || 0));
+
+            /* PDF button */
+            document.getElementById('btn-pdf').addEventListener('click', function () {
+                if (!window.jspdf) {
+                    alert('Die PDF-Bibliothek konnte nicht geladen werden. Bitte prüfen Sie Ihre Internetverbindung und laden Sie die Seite neu.');
+                    return;
+                }
+                if (window.ZusammenfassungPDF && typeof window.ZusammenfassungPDF.generierePDF === 'function') {
+                    // Normalisierte Preisdaten für PDF übergeben
+                    var pdfData = JSON.parse(JSON.stringify(data));
+                    pdfData.preis = p;
+                    window.ZusammenfassungPDF.generierePDF(pdfData);
+                } else {
+                    alert('PDF-Modul wird geladen, bitte versuchen Sie es erneut.');
+                }
+            });
+
+            /* Form submit */
+            document.getElementById('anfrage-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                /* Basic validation */
+                var form = e.target;
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                alert('Anfrage-Versand wird in K\u00fcrze aktiviert.');
+            });
+        });
+    })();
+    </script>
+
+</body>
+</html>
